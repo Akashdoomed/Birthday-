@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Greeting | Adrija aka Pragya 🎈✨</title>
+    <!-- Use dynamic tsparticles library with the shapes plugin for star particles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <!-- Use Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* Color changing background constrained to soft purple shades */
+            background: linear-gradient(-45deg, #1d1830, #2c224d, #3b2d66, #231b3a);
+            background-size: 400% 400%;
+            animation: purpleGradientBG 12s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #e2dff0;
+        }
+
+        /* Smoothly shifts background through elegant lavender and deep purples */
+        @keyframes purpleGradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #tsparticles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1; 
+            pointer-events: none; 
+        }
+
+        /* Main Card Container: Glassmorphism look */
+        .card {
+            background: rgba(25, 20, 40, 0.55); 
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: 3.5rem; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4); 
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10; 
+            transition: all 0.5s ease;
+            border: 1px solid rgba(210, 201, 255, 0.2); 
+        }
+
+        /* Pulsing gift box emoji */
+        .gift-box {
+            font-size: 5.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            margin-bottom: 1rem;
+            animation: pulseGift 1.8s infinite;
+        }
+
+        @keyframes pulseGift {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif; 
+            font-weight: 500;
+            font-style: italic;
+            font-size: 1.7rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            color: #f1edfa; 
+        }
+
+        .btn {
+            background: #d2c9ff;
+            color: #1a162b; 
+            border: none;
+            padding: 14px 36px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px; 
+            cursor: pointer;
+            margin-top: 1.5rem;
+            box-shadow: 0 10px 25px rgba(210, 201, 255, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #ffffff;
+            box-shadow: 0 15px 30px rgba(210, 201, 255, 0.4);
+        }
+
+        /* Hidden surprise content styling */
+        .hidden-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        h1.birthday-title {
+            font-family: 'Cormorant Garamond', serif; 
+            font-weight: 700;
+            font-style: italic;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0; 
+            background: linear-gradient(75deg, #ffffff 10%, #d2c9ff 50%, #ffffff 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .final-message {
+            color: #e2dff0;
+            font-weight: 300; 
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Reveals the elements sequentially */
+        .reveal-active h1.birthday-title {
+            animation: textReveal 1s ease forwards 0.2s, shine 5s linear infinite;
+        }
+
+        .reveal-active .final-message {
+            animation: textReveal 1s ease forwards 0.6s;
+        }
+
+        @keyframes textReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sparkle Particles Canvas -->
+    <div id="tsparticles"></div>
+
+    <!-- Main Surprise Card -->
+    <div class="card" id="card">
+        <div id="envelope-mode">
+            <div class="gift-box" id="giftIcon">🎁</div>
+            <h2>Hey Pragya...</h2>
+            <h2>There's a special message inside!</h2>
+            <button class="btn" onclick="revealSurprise()">Click to Open!</button>
+        </div>
+
+        <div class="hidden-content" id="surprise-mode">
+            <h1 class="birthday-title">Happy Birthday, Adrija aka Pragya! 🎉</h1>
+            <p class="final-message">Hope u have a wonderful year ahead and Happy Birthday to the absolute diva u r. Be happy its ur Birthday!</p>
+            <!-- Emojis restored -->
+            <div style="font-size: 4rem;">🥳🎂💖</div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof tsParticles !== 'undefined') {
+                tsParticles.load("tsparticles", {
+                    particles: {
+                        number: { value: 40, density: { enable: true, value_area: 800 } },
+                        color: { value: ["#ffffff", "#e2dff0", "#d2c9ff", "#b3a3ff"] }, 
+                        shape: { 
+                            type: "star", // Makes the falling particles sparkle-shaped
+                            options: {
+                                star: { sides: 5 }
+                            }
+                        },
+                        opacity: { value: 0.7, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false } },
+                        size: { value: 6, random: true },
+                        line_linked: { enable: false }, 
+                        move: {
+                            enable: true,
+                            speed: 1.5, 
+                            direction: "bottom", 
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false,
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onHover: { enable: false }, 
+                            onClick: { enable: true, mode: "push" }, // Clicking background creates extra sparkles
+                            resize: true
+                        },
+                        modes: {
+                            push: { particles_nb: 8 } 
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+
+            const giftIcon = document.getElementById('giftIcon');
+            if(giftIcon) {
+                giftIcon.addEventListener('click', revealSurprise);
+            }
+        });
+
+        function revealSurprise() {
+            const envelopeMode = document.getElementById('envelope-mode');
+            const surpriseMode = document.getElementById('surprise-mode');
+            const card = document.getElementById('card');
+
+            if(envelopeMode && surpriseMode && card) {
+                envelopeMode.style.display = 'none';
+                surpriseMode.style.display = 'block';
+                
+                setTimeout(() => {
+                    surpriseMode.style.opacity = '1';
+                    surpriseMode.style.transform = 'translateY(0)';
+                    card.classList.add('reveal-active'); 
+                }, 50);
+
+                if (typeof tsParticles !== 'undefined') {
+                    const particlesInstance = tsParticles.domItem(0);
+                    if (particlesInstance) {
+                        // Explodes a massive burst of 80 star-shaped sparkles instantly!
+                        particlesInstance.particles.push(80); 
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
